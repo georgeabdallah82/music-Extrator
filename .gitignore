@@ -1,0 +1,17 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Environment and secrets
+.env
+
+# Songs you upload and audio the tool generates
+uploads/
+output/
+*.mp3
+*.wav
+*.flac
+
+# Downloaded model weights (if TORCH_HOME is pointed here)
+models/

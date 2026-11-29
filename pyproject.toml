@@ -1,0 +1,27 @@
+[project]
+name = "music-extrator"
+version = "0.1.0"
+description = "Split a song into vocals (acapella) and instrumental with Demucs."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "demucs==4.0.1",
+    # demucs 4.0.1 imports torchaudio; 2.9+ removed the I/O backends it expects.
+    "torch==2.5.1",
+    "torchaudio==2.5.1",
+    "numpy>=1.26,<2.2",
+    "soundfile>=0.12.1",
+]
+
+[tool.uv]
+package = false
+
+# CPU-only PyTorch wheels (no CUDA download, ~200 MB instead of ~2.5 GB).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
