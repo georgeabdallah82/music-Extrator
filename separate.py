@@ -55,6 +55,10 @@ def write_wav(path: Path, audio, samplerate: int) -> None:
     os.close(fd)
     try:
         sf.write(tmp, audio, samplerate, subtype="PCM_24")
+        # mkstemp makes the file owner-only (0600); give it normal permissions.
+        umask = os.umask(0)
+        os.umask(umask)
+        os.chmod(tmp, 0o666 & ~umask)
         os.replace(tmp, path)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
